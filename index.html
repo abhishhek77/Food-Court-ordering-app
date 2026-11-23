@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akkayees Food Court – Order &amp; Delivery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Akkayees Food Court</h1>
+<p>Kolmotta, Parassinikadavu. Order, share where you are, and we’ll bring it to your door.</p>
+</header>
+<nav role="tablist">
+<button role="tab" data-v="order" aria-selected="true">Menu</button>
+<button role="tab" data-v="mine" aria-selected="false">My orders</button>
+<button role="tab" data-v="rider" aria-selected="false" hidden>Deliveries</button>
+</nav>
+
+<section id="order">
+<div id="menu"></div>
+<h2>Delivery details</h2>
+<form onsubmit="return false" id="f">
+<div class="row"><div><label for="nm">Your name</label><input id="nm" autocomplete="name"></div>
+<div><label for="ph">Phone</label><input id="ph" type="tel" autocomplete="tel"></div></div>
+<label for="ad">Address or landmark</label>
+<textarea id="ad" rows="2" placeholder="House name, street, landmark"></textarea>
+<div style="margin-top:10px"><button type="button" class="btn alt" id="gl">Share my current location</button></div>
+<p class="note" id="lm" role="status">Sharing your location lets the rider navigate straight to you.</p>
+<label for="nt">Note for the kitchen or rider (optional)</label>
+<input id="nt" placeholder="Less spicy, call at the gate…">
+</form>
+</section>
+
+<section id="mine" hidden><div id="mineList"></div></section>
+<section id="rider" hidden><div id="riderList"></div></section>
+</div>
+
+<div class="bar" id="bar"><div>
+<div class="sum t" style="border:0;margin:0;padding:0 0 8px"><span id="cnt">Cart is empty</span><span id="tot">₹0</span></div>
+<button class="btn" id="place" disabled>Place order</button>
+<p class="note" id="pm" role="status" style="text-align:center"></p>
+</div></div>
+
+<script src="app.js"></script>
+</body>
+</html>
